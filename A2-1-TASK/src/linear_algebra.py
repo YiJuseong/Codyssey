@@ -335,7 +335,7 @@ def svd_reconstruct(image: np.ndarray, k: int) -> np.ndarray:
         raise ValueError(f"회색조 2차원 이미지가 필요하다. 받은 ndim: {image.ndim}")
     if k < 1:
         raise ValueError("k는 1 이상이어야 한다.")
-    left, singular, right = np.linalg.svd(image, full_matrices=False) # 각각 출력이 되는 행렬, 배율, 입력이 되는 행렬
+    left, singular, right = np.linalg.svd(image, full_matrices=False) # 각각 U(세로방향 밝기 패턴), S(특이값), Vh(가로방향 밝기 패턴)
     rank = min(k, singular.shape[0])
     reconstructed = (left[:, :rank] * singular[:rank]) @ right[:rank, :] # k랭크만큼의 근사 이미지를 조합
     return reconstructed
